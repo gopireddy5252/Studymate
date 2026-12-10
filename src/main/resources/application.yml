@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: studymate-backend
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:backend/.env[.properties]
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:postgres}
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        default_batch_fetch_size: 25
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 15MB
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+studymate:
+  jwt:
+    secret: ${JWT_SECRET:studymate-local-dev-secret-change-in-production-at-least-64-bytes-long-key}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  storage:
+    local-root: ${STORAGE_LOCAL_ROOT:./storage}
+  ai:
+    provider: ${AI_PROVIDER:ibaseiq}
+    api-key: ${IB_API_KEY:${AI_API_KEY:}}
+    api-url: ${IB_API_BASE_URL:${AI_API_URL:https://iq.ibaseit.com/llm/v1}}
+    model: ${IB_AI_MODEL:${AI_MODEL:coder-fast}}
+    timeout-seconds: ${AI_TIMEOUT_SECONDS:45}
+  books:
+    google-books-api-key: ${GOOGLE_BOOKS_API_KEY:}

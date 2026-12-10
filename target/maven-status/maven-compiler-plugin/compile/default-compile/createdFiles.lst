@@ -1,0 +1,17 @@
+com\studymate\ai\dto\AiDtos$AiStudyGuideResponse.class
+com\studymate\ai\service\impl\AiStudyServiceImpl.class
+com\studymate\ai\dto\AiDtos$AiChatRequest.class
+com\studymate\ai\dto\AiDtos$AiExamCoachRequest.class
+com\studymate\ai\dto\AiDtos$AiStatusDto.class
+com\studymate\ai\dto\AiDtos.class
+com\studymate\ai\dto\AiDtos$AiStudyGuideRequest.class
+com\studymate\ai\dto\AiDtos$GlossaryTermDto.class
+com\studymate\ai\client\IBaseIqLlmClient.class
+com\studymate\ai\dto\AiDtos$PracticeQuestionDto.class
+com\studymate\ai\client\IBaseIqLlmClient$LlmGatewayException.class
+com\studymate\ai\controller\AiAssistantController.class
+com\studymate\ai\service\AiStudyService.class
+com\studymate\ai\dto\AiDtos$AiMessageDto.class
+com\studymate\ai\client\IBaseIqLlmClient$LlmCompletionResult.class
+com\studymate\ai\dto\AiDtos$AiChatResponse.class
+com\studymate\ai\dto\AiDtos$AiExamCoachResponse.class
